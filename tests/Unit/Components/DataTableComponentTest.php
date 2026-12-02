@@ -91,7 +91,8 @@ class DataTableComponentTest extends TestCase
         $html = $this->renderDataTable();
 
         $this->assertStringContainsString('window.adminTableReloads = window.adminTableReloads || {}', $html);
-        $this->assertStringContainsString("window.adminTableReloads['", $html);
+        $this->assertSame(1, preg_match('/id="(dataTableApp_[^"]+)" data-ap-datatable/', $html, $mount));
+        $this->assertStringContainsString("window.adminTableReloads['{$mount[1]}']", $html);
         $this->assertStringNotContainsString('window.adminTableReload =', $html);
     }
 

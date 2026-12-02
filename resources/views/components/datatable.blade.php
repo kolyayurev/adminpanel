@@ -13,7 +13,7 @@
     @endif
 @endforeach
 
-<div id="{{ $mount }}" v-cloak>
+<div id="{{ $mount }}" data-ap-datatable v-cloak>
     @if($modal)
         @can('create', $dataType->getModel())
             <div class="d-flex justify-content-end mb-2">

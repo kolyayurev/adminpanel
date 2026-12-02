@@ -1,10 +1,12 @@
+import { getTableReload } from './reload';
+
 // Таблицу рендерит el-table в blade (components/datatable.blade.php). Здесь — делегированный
 // обработчик удаления строки (кнопка из серверного HTML ячейки actions).
-// Перезагрузка таблицы — через window.adminTableReload (его выставляет приложение таблицы).
 
 $(document).ready(function () {
     // Удаление модели
     $(document).on('click', '[data-action="deleteModel"]', function () {
+        const reloadTable = getTableReload(this);
         let slug = $(this).data('slug'),
             id = $(this).data('id');
 
@@ -22,7 +24,7 @@ $(document).ready(function () {
                     success: function (data) {
                         if (data.status) {
                             toastr.success(data.message);
-                            window.adminTableReload && window.adminTableReload();
+                            reloadTable?.();
                         } else {
                             toastr.error(data.message);
                         }

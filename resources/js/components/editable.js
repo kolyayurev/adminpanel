@@ -1,3 +1,4 @@
+import { getTableReload } from '../datatables/reload';
 
 //Редактирование полей из таблицы
 $(document).on('click', '[data-action="editCell"]:not(.--edit)', function (event) {
@@ -23,7 +24,7 @@ $(document).on('click', '[data-action="editCell"]:not(.--edit)', function (event
 $(document).on('submit','[data-action="updateCell"]', function (event) {
     event.preventDefault();
 
-    let _this = this;
+    const reloadTable = getTableReload(this);
 
     let data = new FormData($(this)[0]);
 
@@ -35,7 +36,7 @@ $(document).on('submit','[data-action="updateCell"]', function (event) {
         processData: false,
         success: function (result) {
             if (result.status) {
-                window.adminTableReload && window.adminTableReload();
+                reloadTable?.();
             } else {
                 toastr.error(data.message);
             }
@@ -44,7 +45,7 @@ $(document).on('submit','[data-action="updateCell"]', function (event) {
 });
 
 $(document).on('click', '[data-action="editStatus"]', function (event) {
-    let _this = this;
+    const reloadTable = getTableReload(this);
     let data = {
         'id': $(this).data('id'),
     };
@@ -57,7 +58,7 @@ $(document).on('click', '[data-action="editStatus"]', function (event) {
         data: data,
         success: function (result) {
             if (result.status) {
-                window.adminTableReload && window.adminTableReload();
+                reloadTable?.();
             } else {
                 toastr.error(data.message);
             }
@@ -69,5 +70,5 @@ $(document).on('click', '[data-action="editStatus"]', function (event) {
 
 $(document).on('reset','[data-action="updateCell"]', function (event) {
     event.preventDefault();
-    window.adminTableReload && window.adminTableReload();
+    getTableReload(this)?.();
 });
